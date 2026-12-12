@@ -1,0 +1,5 @@
+{
+  "name": "facebook",
+  "description": "Post a video reel or a text or photo post to a Facebook Page. Dry run by default; posts only with --publish.",
+  "author": { "name": "hugegene" }
+}
