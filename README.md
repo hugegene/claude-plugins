@@ -33,9 +33,19 @@ FACEBOOK_PAGE_<NAME>_TOKEN=...
 
 ## Use it in a cloud scheduled task
 
-Cloud sessions ignore a repo's `extraKnownMarketplaces`. A scheduled task carries
-its own list instead: set the task's `extra_marketplaces` and `enabled_plugins`, and
-put the page credentials in the cloud environment's variables.
+Cloud sessions ignore a repo's `extraKnownMarketplaces`, and a scheduled task's own
+`extra_marketplaces` and `enabled_plugins` fields do not stick (both came back empty
+on 2026-12-12). Cloud sessions get plugins from the claude.ai account instead:
+
+1. At https://claude.ai/customize/plugins, add the marketplace `hugegene/claude-plugins`
+   and install `facebook`.
+2. Every new cloud session on the account then has `/facebook:post`, installed under
+   `/root/.claude/plugins/synced/…`.
+3. Put the page credentials in the cloud environment's variables
+   (`FACEBOOK_PAGE_<NAME>_ID`, `FACEBOOK_PAGE_<NAME>_TOKEN`).
+
+Tested 2026-12-12 in the jieeostocks environment: the skill loaded, and both dry runs
+resolved the page id from the environment's variables.
 
 ## Test locally
 
