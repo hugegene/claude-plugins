@@ -2,12 +2,19 @@
   "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
   "name": "hugegene-tools",
   "description": "hugegene's Claude Code plugins, shared across repos",
-  "owner": { "name": "hugegene" },
+  "owner": {
+    "name": "hugegene"
+  },
   "plugins": [
     {
       "name": "facebook",
       "source": "./plugins/facebook",
       "description": "Post a video reel or a text or photo post to a Facebook Page. Dry run by default; posts only with --publish."
+    },
+    {
+      "name": "youtube",
+      "source": "./plugins/youtube",
+      "description": "Upload a video to a YouTube channel: a vertical clip of 3 minutes or less becomes a Short, anything else a regular video. Dry run by default; uploads only with --publish."
     }
   ]
 }
