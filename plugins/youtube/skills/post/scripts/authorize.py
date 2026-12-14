@@ -9,7 +9,8 @@
     python authorize.py exchange --channel <name> '<the address you copied>'
         Trades the code for a refresh token, asks Google which channel it posts
         to, and writes YOUTUBE_CHANNEL_<NAME>_REFRESH_TOKEN and
-        YOUTUBE_CHANNEL_<NAME>_ID into .env. Prints the channel, never the token.
+        YOUTUBE_CHANNEL_<NAME>_ID into ~/.config/hugegene-tools/.env, which every
+        repo on this machine reads. Prints the channel, never the token.
 
 Needs YOUTUBE_CLIENT_ID and YOUTUBE_CLIENT_SECRET (see SETUP.md).
 """
@@ -57,14 +58,24 @@ def read_code(pasted: str, channel: str) -> str:
     return query["code"][0]
 
 
-def default_env_file() -> str:
-    found = channels.find_dotenv(usecwd=True) if channels.find_dotenv else ""
-    return found or os.path.join(os.getcwd(), ".env")
+def repo_env_file() -> str:
+    """The .env the scripts find from the working directory, or "" if there is none."""
+    return channels.find_dotenv(usecwd=True) if channels.find_dotenv else ""
+
+
+def keys_in(path: str) -> set:
+    keys = set()
+    for line in open(path, encoding="utf-8").read().splitlines():
+        key = line.split("=", 1)[0].strip()
+        keys.add(key[len("export "):].strip() if key.startswith("export ") else key)
+    return keys
 
 
 def set_env_vars(path: str, values: dict) -> None:
     """Set KEY=value lines in a .env file, replacing the old lines for those keys."""
     created = not os.path.exists(path)
+    if created:
+        os.makedirs(os.path.dirname(os.path.abspath(path)), mode=0o700, exist_ok=True)
     lines = [] if created else open(path, encoding="utf-8").read().splitlines()
     out, written = [], set()
     for line in lines:
@@ -122,8 +133,14 @@ def exchange(channel: str, pasted: str, env_file: str) -> int:
     print(f"✅ '{channel}' posts to the YouTube channel {title!r} ({channel_id}).")
     print(f"   wrote {token_var} and {id_var} to {env_file}")
     warn_if_tracked(env_file)
+    repo_env = repo_env_file()
+    if repo_env and os.path.abspath(repo_env) != os.path.abspath(env_file):
+        shadowing = sorted({token_var, id_var} & keys_in(repo_env))
+        if shadowing:
+            print(f"⚠️  {repo_env} also sets {' and '.join(shadowing)}, and a repo's .env wins over "
+                  f"{env_file}. Delete those lines from it, or the old values stay in use there.")
     print("   For a cloud environment, copy YOUTUBE_CLIENT_ID, YOUTUBE_CLIENT_SECRET and these two\n"
-          "   lines from .env into the environment's variables.")
+          f"   lines from {env_file} into the environment's variables.")
     return 0
 
 
@@ -132,10 +149,11 @@ def main(argv: list[str] | None = None) -> int:
     sub = parser.add_subparsers(dest="step", required=True)
     p_url = sub.add_parser("url", help="print the Google sign-in link")
     p_url.add_argument("--channel", required=True, help="the name you will pass as --channel when posting")
-    p_ex = sub.add_parser("exchange", help="trade the code for a refresh token and write it to .env")
+    p_ex = sub.add_parser("exchange", help="trade the code for a refresh token and write it to a .env")
     p_ex.add_argument("--channel", required=True)
     p_ex.add_argument("redirect", help="the address the browser went to after you allowed access (or its code)")
-    p_ex.add_argument("--env-file", default=None, help="the .env to write (default: the one found from here)")
+    p_ex.add_argument("--env-file", default=channels.SHARED_ENV,
+                      help="the .env to write (default: %(default)s, which every repo on this machine reads)")
     args = parser.parse_args(argv)
     channel = args.channel.strip().lower()
 
@@ -148,7 +166,7 @@ def main(argv: list[str] | None = None) -> int:
             print(f"\nThe browser then opens {REDIRECT_URI}/?... and fails to load. Copy that whole address and run:\n"
                   f"  python \"{script}\" exchange --channel {channel} '<address>'")
             return 0
-        return exchange(channel, args.redirect, args.env_file or default_env_file())
+        return exchange(channel, args.redirect, args.env_file)
     except RuntimeError as e:
         print(f"❌ {e}")
         return 1

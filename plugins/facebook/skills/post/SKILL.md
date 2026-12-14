@@ -9,12 +9,15 @@ You arrive here with a **finished artifact** (a video file, or text with optiona
 photos) and the **page name** to post it on. Four steps.
 
 The scripts this skill runs are bundled with it, in `${CLAUDE_SKILL_DIR}/scripts/`.
-Run them with the working directory at the repo root, so they find the repo's `.env`.
+Run them with the working directory at the repo root, so they find the repo's `.env`
+if it has one.
 
 ## 0. The page and its credentials
 
-Every command names the page: `--page <name>`. Credentials come from environment
-variables, or from a `.env` file in the folder you run the command from:
+Every command names the page: `--page <name>`. Credentials come from the first of
+these that sets them: the environment's variables (in a cloud session, the cloud
+environment's), the `.env` of the folder you run the command from, or `~/.config/hugegene-tools/.env`,
+which every repo on the machine shares:
 
 | Variable | What it holds |
 |---|---|
@@ -25,10 +28,10 @@ variables, or from a `.env` file in the folder you run the command from:
 - **Always pass `--page`.** If the repo's instructions do not say which page, ask.
   Never guess a page.
 - **Never print a token.** Do not run `env`, `printenv` or `set`, and do not cat,
-  echo or grep `.env`. The dry run shows the page id, which is enough to check.
+  echo or grep a `.env` file. The dry run shows the page id, which is enough to check.
 
 The scripts need Python 3.9+ and `requests`. `python-dotenv` is optional: without it
-the `.env` file is not read, only the environment. If an import fails, install them:
+no `.env` file is read, only the environment. If an import fails, install them:
 `pip install requests python-dotenv`.
 
 ## 1. Write the caption to a file

@@ -25,8 +25,15 @@ try:  # optional: without python-dotenv, credentials come from the environment a
 except ImportError:
     find_dotenv = load_dotenv = None
 
+# One file that every repo on this machine reads, so a channel is set up once, not per repo.
+SHARED_ENV = os.path.expanduser("~/.config/hugegene-tools/.env")
+
 if load_dotenv:
+    # Neither load replaces a variable that is already set: the environment wins, then
+    # the repo's .env, then the shared file.
     load_dotenv(find_dotenv(usecwd=True))  # the .env of the folder you run in, not this script's
+    if os.path.isfile(SHARED_ENV):
+        load_dotenv(SHARED_ENV)
 
 TOKEN_URL   = "https://oauth2.googleapis.com/token"
 API_BASE    = "https://www.googleapis.com/youtube/v3"
@@ -98,9 +105,8 @@ def api_error(resp: requests.Response) -> str:
 
 
 _TOKEN_HINTS = {
-    "invalid_grant": "the refresh token expired or was revoked. Run authorize.py again. "
-                     "(While the OAuth consent screen is in Testing, refresh tokens expire after "
-                     "7 days: set it to In production.)",
+    "invalid_grant": "the sign-in expired or was revoked. Run authorize.py again "
+                     "(while the Google Cloud app is in Testing, Google ends it every 7 days).",
     "invalid_client": "YOUTUBE_CLIENT_ID or YOUTUBE_CLIENT_SECRET is wrong, or the client was deleted.",
     "unauthorized_client": "the refresh token was issued to a different OAuth client than YOUTUBE_CLIENT_ID.",
 }

@@ -20,8 +20,15 @@ try:  # optional: without python-dotenv, credentials come from the environment a
 except ImportError:
     find_dotenv = load_dotenv = None
 
+# One file that every repo on this machine reads, so a page is set up once, not per repo.
+SHARED_ENV = os.path.expanduser("~/.config/hugegene-tools/.env")
+
 if load_dotenv:
+    # Neither load replaces a variable that is already set: the environment wins, then
+    # the repo's .env, then the shared file.
     load_dotenv(find_dotenv(usecwd=True))  # the .env of the folder you run in, not this script's
+    if os.path.isfile(SHARED_ENV):
+        load_dotenv(SHARED_ENV)
 
 _LEGACY_ID    = "FACEBOOK_PAGE_ID"
 _LEGACY_TOKEN = "FACEBOOK_PAGE_ACCESS_TOKEN"

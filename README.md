@@ -29,8 +29,9 @@ Add to the repo's `.claude/settings.json`:
 Then, once per clone, for each plugin you enabled:
 `claude plugin install facebook@hugegene-tools --scope project` (and `youtube@hugegene-tools`).
 
-The repo also needs credentials in its `.env` (keep `.env` gitignored). For `facebook`,
-the page's:
+The credentials go in one file per machine, `~/.config/hugegene-tools/.env`, which the
+scripts read in every repo (keep it to yourself: `chmod 600`). For `facebook`, each
+page's:
 
 ```
 FACEBOOK_PAGE_<NAME>_ID=...
@@ -40,7 +41,7 @@ FACEBOOK_PAGE_<NAME>_TOKEN=...
 For `youtube`, an OAuth client and, per channel, a refresh token and the channel id.
 YouTube has no token you can copy from a settings page, so the skill's
 [`SETUP.md`](plugins/youtube/skills/post/SETUP.md) walks through making the client
-and signing in; its `authorize.py` writes the channel's two lines into `.env`:
+and signing in; its `authorize.py` writes the channel's two lines into the shared file:
 
 ```
 YOUTUBE_CLIENT_ID=...
@@ -48,6 +49,15 @@ YOUTUBE_CLIENT_SECRET=...
 YOUTUBE_CHANNEL_<NAME>_REFRESH_TOKEN=...
 YOUTUBE_CHANNEL_<NAME>_ID=...
 ```
+
+A variable is taken from the first place that sets it: the environment, then the repo's
+own `.env` (keep it gitignored), then the shared file. So a repo's `.env` can override a
+page or channel, or set `FACEBOOK_DEFAULT_PAGE` / `YOUTUBE_DEFAULT_CHANNEL` for that repo
+alone. A stale copy there also hides a renewed token, so keep each value in one place.
+
+While the Google app is in Testing, the YouTube sign-in ends every 7 days and uploads
+fail with `invalid_grant`. Repeat `SETUP.md` Part 2: it updates the shared file, and every
+repo on the machine picks it up.
 
 ## Use it in a cloud scheduled task
 
@@ -59,9 +69,21 @@ on 2026-12-12). Cloud sessions get plugins from the claude.ai account instead:
    and install `facebook` and `youtube`.
 2. Every new cloud session on the account then has `/facebook:post` and `/youtube:post`,
    installed under `/root/.claude/plugins/synced/…`.
-3. Put the credentials in the cloud environment's variables: the `FACEBOOK_PAGE_<NAME>_*`
-   and `YOUTUBE_*` lines above. Get the YouTube ones on your own machine first, with
-   `authorize.py`: the sign-in needs a browser.
+3. Put the credentials in one cloud environment's variables: the lines of
+   `~/.config/hugegene-tools/.env`. Get the YouTube ones on your own machine first, with
+   `authorize.py`: the sign-in needs a browser. Your `~/.claude/settings.json` and the
+   shared file are not read in the cloud.
+4. Use that environment for every cloud session and scheduled task, whatever the repo:
+   an environment is not tied to a repo. Make it the default (the environment selector
+   at claude.ai/code, or `/remote-env` in the CLI), and pick it in each scheduled task's
+   **Cloud environment** setting.
+5. Under Limited network access, add `graph.facebook.com` and `rupload.facebook.com`
+   (where Facebook sends a Reel's video) to the environment's allowed domains. Google's
+   API hosts are allowed by default.
+6. Anyone who uses the environment can read its variables, so keep it a personal
+   environment, not one shared with an organization. Its variables can be changed only
+   on that web page: after each weekly YouTube sign-in, paste the new
+   `YOUTUBE_CHANNEL_<NAME>_REFRESH_TOKEN` there too.
 
 Tested 2026-12-12 in the jieeostocks environment: the skill loaded, and both dry runs
 resolved the page id from the environment's variables. The `youtube` plugin has not

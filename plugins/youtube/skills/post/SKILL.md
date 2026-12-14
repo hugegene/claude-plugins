@@ -9,12 +9,15 @@ You arrive here with a **finished video file** and the **channel name** to post 
 Four steps.
 
 The scripts this skill runs are bundled with it, in `${CLAUDE_SKILL_DIR}/scripts/`.
-Run them with the working directory at the repo root, so they find the repo's `.env`.
+Run them with the working directory at the repo root, so they find the repo's `.env`
+if it has one.
 
 ## 0. The channel and its credentials
 
-Every command names the channel: `--channel <name>`. Credentials come from environment
-variables, or from a `.env` file in the folder you run the command from:
+Every command names the channel: `--channel <name>`. Credentials come from the first of
+these that sets them: the environment's variables (in a cloud session, the cloud
+environment's), the `.env` of the folder you run the command from, or `~/.config/hugegene-tools/.env`,
+which every repo on the machine shares:
 
 | Variable | What it holds |
 |---|---|
@@ -27,7 +30,7 @@ variables, or from a `.env` file in the folder you run the command from:
 - **Always pass `--channel`.** If the repo's instructions do not say which channel, ask.
   Never guess a channel.
 - **Never print a token or the client secret.** Do not run `env`, `printenv` or `set`,
-  and do not cat, echo or grep `.env`. The dry run shows the channel's name and id,
+  and do not cat, echo or grep a `.env` file. The dry run shows the channel's name and id,
   which is enough to check.
 - **If the variables are missing, the channel is not set up yet.** Read
   `${CLAUDE_SKILL_DIR}/SETUP.md` and walk the user through it. It needs a Google Cloud
@@ -35,7 +38,7 @@ variables, or from a `.env` file in the folder you run the command from:
   run the commands; only the user can sign in.
 
 The scripts need Python 3.9+ and `requests`. `python-dotenv` is optional: without it
-the `.env` file is not read, only the environment. `ffprobe` (from ffmpeg) is optional:
+no `.env` file is read, only the environment. `ffprobe` (from ffmpeg) is optional:
 with it the dry run says whether the video will be a Short. If an import fails, install
 them: `pip install requests python-dotenv`.
 
