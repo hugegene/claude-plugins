@@ -99,6 +99,23 @@ claude --plugin-dir ./plugins/youtube
 
 ## Updating
 
-Push to `master`. Installed copies pick it up at the next session start
-(`autoUpdate: true`) or with `claude plugin marketplace update hugegene-tools`.
 `plugin.json` has no `version` on purpose: each commit counts as a new version.
+
+1. Push to `master`.
+2. At https://claude.ai/customize/plugins, click **Check for updates** on the
+   marketplace. claude.ai lists it as `claude-plugins`, after the repo, not as
+   `hugegene-tools`. That one click updates every plugin in it: there is no separate
+   Update click per plugin.
+3. Sessions that start after that get the new copy. Cloud sessions and scheduled tasks
+   download it at session start; Claude Code on your own machine syncs it into
+   `~/.claude/plugins/synced/…` at its next start. A session already running keeps the
+   copy it started with until `/reload-plugins` or a new session.
+
+To see which copy this machine has, `cat ~/.claude/plugins/synced/*/manifest.json`: it
+lists each plugin with the version number claude.ai counts (commit `1a2426a` took
+`facebook` from `0002` to `0003`).
+
+A repo that installs the plugins itself, through `extraKnownMarketplaces` as in the first
+section, picks up a push at its next session start (`autoUpdate: true`), or at once with
+`claude plugin marketplace update hugegene-tools`. That command works only where a repo
+has registered the `hugegene-tools` marketplace.
