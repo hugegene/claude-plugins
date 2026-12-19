@@ -6,10 +6,6 @@ Env convention:
     FACEBOOK_DEFAULT_PAGE        — name used when callers pass page=None
 
 Names are case-insensitive in the API but uppercased when looking up env vars.
-
-Legacy fallback: if a lookup is for the default page and its named env vars are
-missing, fall back to FACEBOOK_PAGE_ID / FACEBOOK_PAGE_ACCESS_TOKEN so the old
-single-page setup keeps working unchanged.
 """
 
 import os
@@ -30,8 +26,6 @@ if load_dotenv:
     if os.path.isfile(SHARED_ENV):
         load_dotenv(SHARED_ENV)
 
-_LEGACY_ID    = "FACEBOOK_PAGE_ID"
-_LEGACY_TOKEN = "FACEBOOK_PAGE_ACCESS_TOKEN"
 _PREFIX       = "FACEBOOK_PAGE_"
 _SUFFIX_ID    = "_ID"
 _SUFFIX_TOKEN = "_TOKEN"
@@ -45,24 +39,15 @@ def _default_name() -> Optional[str]:
 def get_page(name: Optional[str] = None) -> tuple[str, str]:
     """Resolve (page_id, access_token) for the named page.
 
-    name=None → uses FACEBOOK_DEFAULT_PAGE. Falls back to legacy single-page
-    env vars (FACEBOOK_PAGE_ID / FACEBOOK_PAGE_ACCESS_TOKEN) if the named
-    entry isn't set and this is the default lookup.
+    name=None → uses FACEBOOK_DEFAULT_PAGE.
     """
     resolved = (name or _default_name() or "").strip()
-    is_default_lookup = (name is None) or (resolved == (_default_name() or ""))
 
     if resolved:
         key = resolved.upper()
         page_id = os.getenv(f"{_PREFIX}{key}{_SUFFIX_ID}")
         token   = os.getenv(f"{_PREFIX}{key}{_SUFFIX_TOKEN}")
         if page_id and token:
-            return page_id, token
-
-    if is_default_lookup:
-        page_id = os.getenv(_LEGACY_ID)
-        token   = os.getenv(_LEGACY_TOKEN)
-        if page_id and token and page_id != "your_page_id_here" and token != "your_page_access_token_here":
             return page_id, token
 
     if not resolved:
