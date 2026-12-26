@@ -20,6 +20,11 @@
       "name": "x",
       "source": "./plugins/x",
       "description": "Post to an X (Twitter) account: text, with images or one video. Dry run by default; posts only with --publish."
+    },
+    {
+      "name": "jieeo",
+      "source": "./plugins/jieeo",
+      "description": "The jieeo brand colors (purple, cyan and yellow on white) and how to apply them to anything designed for jieeo."
     }
   ]
 }

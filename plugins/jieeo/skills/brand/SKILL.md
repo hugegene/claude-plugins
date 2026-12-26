@@ -1,0 +1,123 @@
+---
+name: brand
+description: The jieeo brand colors (purple, cyan and yellow on white), with their exact color codes, and how to apply them. Use whenever something is designed, styled, restyled or recolored for jieeo or for anything under the jieeo name, such as jieeostocks or jieeodesign — a web page, landing page, app screen, logo, icon, slide deck, document, chart, social image, email or video card. Use it too when the user only says "jieeo branding", "jieeo colors", "on brand" or "our brand colors" in a jieeo project, without asking for a palette. Read it before choosing any color for such work, so the exact color codes are used and not guessed.
+---
+
+# jieeo brand colors
+
+The jieeo brand is three colors on white. Take the color codes from this file, as
+written. Do not sample them from a screenshot or picture of the brand, and do not
+approximate them from memory: a screenshot of the same header read purple as `#4B167D`
+and cyan as `#35B9DB`, close enough to look right and wrong enough to drift further
+with every copy.
+
+## The four colors
+
+| Color | Code | RGB | What it is for |
+|---|---|---|---|
+| Purple | `#4C157D` | 76, 21, 125 | The main brand color. Headings, the wordmark, primary buttons, links, icons. |
+| Cyan | `#25B9DB` | 37, 185, 219 | The second color. Bands, shapes, illustrations, large accents. |
+| Yellow | `#FCC316` | 252, 195, 22 | The highlight. Small amounts: an underline, a badge, one detail that should catch the eye. |
+| White | `#FFFFFF` | 255, 255, 255 | The background. Most of any surface. |
+
+## How much of each
+
+White carries the page, purple does the talking, cyan supports, yellow is the spark.
+In the header these colors come from, white is about 90% of the area and purple is the
+only color used for words; cyan and yellow appear in the logo, in a thin three-color
+stripe across the top, and as a highlighter mark behind one line of text.
+
+Keep that order of quantity: white, then purple, then cyan, then yellow. A design where
+cyan or yellow covers more than purple stops reading as jieeo. So does one where all
+three are used in equal blocks everywhere; the stripe is the one place they sit side by
+side as equals.
+
+## Which color can sit on which
+
+Cyan and yellow are light colors. They work as fills and fail as text on white. The
+contrast ratios below are measured (4.5 : 1 is the usual minimum for body text, 3 : 1 for
+large text and for shapes that carry meaning).
+
+| Foreground | Background | Contrast | Use it for |
+|---|---|---|---|
+| Purple | White | 12.3 : 1 | Any text, any size |
+| White | Purple | 12.3 : 1 | Any text, any size |
+| Purple | Yellow | 7.6 : 1 | Text on a yellow badge or highlight |
+| Purple | Cyan | 5.3 : 1 | Text on a cyan band or button |
+| Yellow | Purple | 7.6 : 1 | Text or icons on a purple panel |
+| Cyan | Purple | 5.3 : 1 | Text or icons on a purple panel |
+| Cyan | White | 2.3 : 1 | Fills and decoration only, never text or thin lines |
+| Yellow | White | 1.6 : 1 | Fills and decoration only, never text or thin lines |
+| White | Cyan or yellow | 2.3 : 1 or 1.6 : 1 | Do not use. Put purple text on cyan and yellow instead |
+
+The short version: words are purple on light backgrounds and white on purple; when a
+cyan or yellow shape needs a label, the label is purple.
+
+## Signature details
+
+Two details from the original header are worth reusing, because they make a page
+recognizable as jieeo with very little color:
+
+- **The stripe.** A thin bar across the top of the page, purple then cyan then yellow.
+  ```css
+  background: linear-gradient(90deg, #4C157D 0 33.34%, #25B9DB 33.34% 66.67%, #FCC316 66.67%);
+  ```
+- **The highlighter.** Yellow at 60% strength behind the lower part of a line of purple
+  text, like a marker pen.
+  ```css
+  background: linear-gradient(transparent 60%, rgba(252, 195, 22, 0.6) 60%);
+  ```
+
+## Supporting shades
+
+The brand is the four colors above. A real design also needs body text, borders and
+quiet panels. Use these purple-tinted shades for those jobs and not plain grey, which
+looks cold next to the purple.
+
+| Job | Code |
+|---|---|
+| Body text | `#2A1A3D` |
+| Secondary text | `#5B4B6E` |
+| Tinted panel background | `#F6F2FB` |
+| Border or divider | `#E6DDF1` |
+| Purple, hovered or pressed | `#5E1F96` |
+| Dark surface (dark mode, code or terminal blocks) | `#1C0F2E` |
+
+On the dark surface, white, yellow and cyan are all readable as text (18.2 : 1, 11.2 : 1
+and 7.8 : 1). Purple is not (1.5 : 1): there, use it for fills and borders only.
+
+When a design needs more colors than these, such as a chart with many series, make
+lighter and darker versions of purple, cyan and yellow before reaching for a new hue.
+Bring in an outside color only for a meaning the brand colors cannot carry, such as red
+for an error.
+
+## Ready to paste
+
+```css
+:root {
+  --jieeo-purple: #4C157D;
+  --jieeo-cyan: #25B9DB;
+  --jieeo-yellow: #FCC316;
+  --jieeo-white: #FFFFFF;
+
+  --jieeo-purple-hover: #5E1F96;
+  --jieeo-text: #2A1A3D;
+  --jieeo-subtext: #5B4B6E;
+  --jieeo-tint: #F6F2FB;
+  --jieeo-line: #E6DDF1;
+  --jieeo-dark: #1C0F2E;
+}
+```
+
+For a tool that takes a list and not CSS (a chart library, a slide theme, a design
+file), give the colors in this order: purple, cyan, yellow.
+
+## What this skill does not decide
+
+It covers color only. It defines no logo and no typeface for jieeo. If the project
+already has them, use those; if it does not and the design needs one, ask the user
+before inventing one.
+
+If the project already defines its own color variables, keep its variable names and
+make their values match the codes here. If its values differ from this file on purpose,
+say so and ask which should win.

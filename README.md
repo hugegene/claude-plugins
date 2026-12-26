@@ -7,6 +7,7 @@ A Claude Code plugin marketplace named `hugegene-tools`.
 | `facebook` | `/facebook:post` | Posts a Reel or a text or photo post to a Facebook Page. Dry run unless `--publish` is passed. |
 | `youtube` | `/youtube:post` | Uploads a video to a YouTube channel, as a Short when it is vertical and at most 3 minutes. Dry run unless `--publish` is passed. |
 | `x` | `/x:post` | Posts text, with images or one video, to an X (Twitter) account. Dry run unless `--publish` is passed. Your own machine only: see below. |
+| `jieeo` | `/jieeo:brand` | Gives the jieeo brand colors (purple `#4C157D`, cyan `#25B9DB`, yellow `#FCC316`, on white) and how to apply them. Loads by itself when something is designed for jieeo. No scripts, no credentials. |
 
 ## Use it in a repo, on your own machine
 
@@ -23,14 +24,15 @@ Add to the repo's `.claude/settings.json`:
   "enabledPlugins": {
     "facebook@hugegene-tools": true,
     "youtube@hugegene-tools": true,
-    "x@hugegene-tools": true
+    "x@hugegene-tools": true,
+    "jieeo@hugegene-tools": true
   }
 }
 ```
 
 Then, once per clone, for each plugin you enabled:
 `claude plugin install facebook@hugegene-tools --scope project` (and `youtube@hugegene-tools`,
-`x@hugegene-tools`).
+`x@hugegene-tools`, `jieeo@hugegene-tools`).
 
 The credentials go in one file per machine, `~/.config/hugegene-tools/.env`, which the
 scripts read in every repo (keep it to yourself: `chmod 600`). For `facebook`, each
@@ -120,6 +122,7 @@ claude plugin validate .
 claude --plugin-dir ./plugins/facebook     # loads the plugin for one session
 claude --plugin-dir ./plugins/youtube
 claude --plugin-dir ./plugins/x
+claude --plugin-dir ./plugins/jieeo
 ```
 
 ## Updating
