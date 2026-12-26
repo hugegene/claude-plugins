@@ -15,6 +15,11 @@
       "name": "youtube",
       "source": "./plugins/youtube",
       "description": "Upload a video to a YouTube channel: a vertical clip of 3 minutes or less becomes a Short, anything else a regular video. Dry run by default; uploads only with --publish."
+    },
+    {
+      "name": "x",
+      "source": "./plugins/x",
+      "description": "Post to an X (Twitter) account: text, with images or one video. Dry run by default; posts only with --publish."
     }
   ]
 }

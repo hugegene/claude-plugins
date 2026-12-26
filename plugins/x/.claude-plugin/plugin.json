@@ -1,0 +1,5 @@
+{
+  "name": "x",
+  "description": "Post to an X (Twitter) account: text, with images or one video. Dry run by default; posts only with --publish.",
+  "author": { "name": "hugegene" }
+}
