@@ -27,6 +27,12 @@ In the header these colors come from, white is about 90% of the area and purple 
 only color used for words; cyan and yellow appear in the logo, in a thin three-color
 stripe across the top, and as a highlighter mark behind one line of text.
 
+A picture of that header is bundled with this skill, at
+`${CLAUDE_SKILL_DIR}/assets/jieeocolors.png`. Look at it when you want to see how the
+colors balance on a page. It shows the termos header, so take from it the proportions
+and the two signature details below, not its logo or wording, and still take every
+color code from this file.
+
 Keep that order of quantity: white, then purple, then cyan, then yellow. A design where
 cyan or yellow covers more than purple stops reading as jieeo. So does one where all
 three are used in equal blocks everywhere; the stripe is the one place they sit side by
