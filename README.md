@@ -7,7 +7,7 @@ A Claude Code plugin marketplace named `hugegene-tools`.
 | `facebook` | `/facebook:post` | Posts a Reel or a text or photo post to a Facebook Page. Dry run unless `--publish` is passed. |
 | `youtube` | `/youtube:post` | Uploads a video to a YouTube channel, as a Short when it is vertical and at most 3 minutes. Dry run unless `--publish` is passed. |
 | `x` | `/x:post` | Posts text, with images or one video, to an X (Twitter) account. Dry run unless `--publish` is passed. Your own machine only: see below. |
-| `jieeo` | `/jieeo:brand` | Gives the jieeo brand colors (purple `#4C157D`, cyan `#25B9DB`, yellow `#FCC316`, on white) and how to apply them. Loads by itself when something is designed for jieeo. No scripts, no credentials. |
+| `jieeo` | `/jieeo:brand` | Gives the jieeo brand colors (purple `#4C157D`, cyan `#25B9DB`, yellow `#FCC316`, on white), the jieeo logo, and how to apply them. Loads by itself when something is designed for jieeo. No scripts, no credentials. |
 
 ## Use it in a repo, on your own machine
 

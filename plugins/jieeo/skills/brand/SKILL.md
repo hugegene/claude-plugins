@@ -1,6 +1,6 @@
 ---
 name: brand
-description: The jieeo brand colors (purple, cyan and yellow on white), with their exact color codes, and how to apply them. Use whenever something is designed, styled, restyled or recolored for jieeo or for anything under the jieeo name, such as jieeostocks or jieeodesign — a web page, landing page, app screen, logo, icon, slide deck, document, chart, social image, email or video card. Use it too when the user only says "jieeo branding", "jieeo colors", "on brand" or "our brand colors" in a jieeo project, without asking for a palette. Read it before choosing any color for such work, so the exact color codes are used and not guessed.
+description: The jieeo brand colors (purple, cyan and yellow on white), with their exact color codes, the jieeo logo files, and how to apply them. Use whenever something is designed, styled, restyled or recolored for jieeo or for anything under the jieeo name, such as jieeostocks or jieeodesign — a web page, landing page, app screen, logo, icon, slide deck, document, chart, social image, email or video card. Use it too when the user only says "jieeo branding", "jieeo colors", "on brand" or "our brand colors" in a jieeo project, without asking for a palette. Read it before choosing any color for such work, so the exact color codes are used and not guessed.
 ---
 
 # jieeo brand colors
@@ -74,6 +74,34 @@ recognizable as jieeo with very little color:
   background: linear-gradient(transparent 60%, rgba(252, 195, 22, 0.6) 60%);
   ```
 
+## The logo
+
+The name "jieeo" comes from the Hokkien word "jio", which means asking people to join
+along. The logo draws the gesture that goes with it: a closed fist with the index
+finger raised and curled, pointing at someone and beckoning them over. It is a round
+emblem, like a seal: a purple disc with a thin ring, and in its centre the hand drawn
+in white lines of one even thickness. The wrist rises from the ring, the thumb folds
+across three knuckles, and the index finger stands up and curls over. The ring is
+cyan on its left half and yellow on its right half: two sides meeting to make one
+circle, the one who asks and the one who joins.
+
+Two files are bundled with this skill. Copy them into the project; do not redraw them.
+
+| File | What it is | Use it for |
+|---|---|---|
+| `${CLAUDE_SKILL_DIR}/assets/jieeo-logo.svg` | The emblem alone, a round disc | App icon, favicon, avatar, any small or square space |
+| `${CLAUDE_SKILL_DIR}/assets/jieeo-wordmark.svg` | The emblem followed by the name "jieeo" in purple letters | Page headers, slide title pages, anywhere the name must be read |
+
+- The wordmark's letters are purple, so it goes on white or on the tinted panel
+  background `#F6F2FB`. On a purple or dark surface use the emblem alone.
+- Leave clear space around the logo of at least a quarter of the emblem's width.
+- Do not recolor, stretch, rotate or mirror it, do not fill in the hand, and do not
+  swap or recolor the two halves of the ring.
+- The letters of the wordmark are drawn shapes, not a typeface, so the file needs no
+  font installed. They do not define a typeface for body text.
+- For a product under the jieeo name that has its own icon, such as termos, keep that
+  product's icon and use this logo for jieeo itself.
+
 ## Supporting shades
 
 The brand is the four colors above. A real design also needs body text, borders and
@@ -120,9 +148,9 @@ file), give the colors in this order: purple, cyan, yellow.
 
 ## What this skill does not decide
 
-It covers color only. It defines no logo and no typeface for jieeo. If the project
-already has them, use those; if it does not and the design needs one, ask the user
-before inventing one.
+It covers color and the logo. It defines no typeface for jieeo. If the project already
+has one, use it; if it does not and the design needs one, ask the user before inventing
+one.
 
 If the project already defines its own color variables, keep its variable names and
 make their values match the codes here. If its values differ from this file on purpose,

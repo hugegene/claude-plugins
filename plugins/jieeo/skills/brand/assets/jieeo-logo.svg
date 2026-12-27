@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-labelledby="jieeo-logo-title jieeo-logo-desc">
+  <title id="jieeo-logo-title">jieeo</title>
+  <desc id="jieeo-logo-desc">A round purple emblem with a thin ring, cyan on the left half and yellow on the right half. Inside, drawn in white lines, a hand with a closed fist and the index finger raised and curled over, beckoning.</desc>
+  <circle cx="128" cy="128" r="128" fill="#4C157D"/>
+  <path d="M128 16A112 112 0 0 0 128 240" fill="none" stroke="#25B9DB" stroke-width="5"/>
+  <path d="M128 16A112 112 0 0 1 128 240" fill="none" stroke="#FCC316" stroke-width="5"/>
+  <g transform="translate(128 128) scale(0.86) translate(-143 -136.4)" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke="#FFFFFF" stroke-width="8">
+    <path d="M80 250V100A34 34 0 0 1 148 100V126A12 12 0 0 1 124 126V100A10 10 0 0 0 104 100V162"/>
+    <path d="M104 162A17 17 0 0 1 138 162A17 17 0 0 1 172 162A17 17 0 0 1 206 162V200C206 222 192 232 176 236V262"/>
+    <path d="M138 162V178M172 162V178"/>
+    <path d="M80 206C100 190 140 188 166 192A10 10 0 0 1 164 212C140 208 120 210 104 220"/>
+  </g>
+</svg>
