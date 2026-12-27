@@ -1,9 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 256" role="img" aria-labelledby="jieeo-wordmark-title jieeo-wordmark-desc">
   <title id="jieeo-wordmark-title">jieeo</title>
   <desc id="jieeo-wordmark-desc">The jieeo emblem followed by the name jieeo in purple lowercase letters.</desc>
-  <circle cx="128" cy="128" r="128" fill="#4C157D"/>
-  <path d="M128 16A112 112 0 0 0 128 240" fill="none" stroke="#25B9DB" stroke-width="5"/>
-  <path d="M128 16A112 112 0 0 1 128 240" fill="none" stroke="#FCC316" stroke-width="5"/>
+  <circle cx="128" cy="128" r="112" fill="#4C157D"/>
   <g transform="translate(128 128) scale(0.86) translate(-143 -136.4)" fill="none" stroke="#FFFFFF" stroke-width="8" stroke-linecap="round" stroke-linejoin="round">
     <path d="M80 250V100A34 34 0 0 1 148 100V126A12 12 0 0 1 124 126V100A10 10 0 0 0 104 100V146"/>
     <path transform="rotate(90 121 166)" d="M104 166H138A17 17 0 1 0 133.0 178.0"/>
@@ -12,6 +10,10 @@
     <path d="M206 166V200C206 222 192 232 176 236V262"/>
     <path d="M80 212C100 198 140 196 172 200A10 10 0 0 1 170 220C142 216 120 218 104 226"/>
   </g>
+  <path d="M128 0A128 128 0 0 0 128 256V240A112 112 0 0 1 128 16Z" fill="#25B9DB"/>
+  <path d="M128 0A128 128 0 0 1 128 256V240A112 112 0 0 0 128 16Z" fill="#FCC316"/>
+  <path d="M128 0V16M128 240V256" fill="none" stroke="#FFFFFF" stroke-width="5"/>
+  <circle cx="128" cy="128" r="112" fill="none" stroke="#FFFFFF" stroke-width="5"/>
   <g fill="none" stroke="#4C157D" stroke-width="16" stroke-linecap="round" stroke-linejoin="round">
     <path d="M334 112 V182 A20 20 0 0 1 314 202 H308"/>
     <path d="M376 112 V168"/>

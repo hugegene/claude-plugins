@@ -79,9 +79,10 @@ recognizable as jieeo with very little color:
 The name "jieeo" comes from the Hokkien word "jio", which means asking people to join
 along. The logo draws the gesture that goes with it: a closed fist with the index
 finger raised and curled, pointing at someone and beckoning them over. It is a round
-emblem, like a seal: a purple disc with a thin ring, and in its centre the hand drawn
-in white lines of one even thickness. It is a closed fist with the index finger up,
-and each part of it is a letter of the name, turned:
+emblem, like a seal: a purple disc inside a thin white ring, a solid band of color
+around the ring that reaches the edge of the emblem, and in the centre of the disc the
+hand drawn in white lines of one even thickness. It is a closed fist with the index
+finger up, and each part of it is a letter of the name, turned:
 
 - **j**, upside down, is the index finger: the stem stands up and the hook curls over
   at the top.
@@ -94,23 +95,40 @@ and each part of it is a letter of the name, turned:
 The line down the right side and the two lines at the bottom are the edge of the fist
 and the wrist, rising from the ring.
 
-The ring is cyan on its left half and yellow on its right half: two sides meeting to
-make one circle, the one who asks and the one who joins.
+The band around the ring is cyan on its left half and yellow on its right half: two
+sides meeting to make one circle, the one who asks and the one who joins.
 
-Two files are bundled with this skill. Copy them into the project; do not redraw them.
+The colors are laid out the way they are in the termos logo in `jieeocolors.png`,
+where a purple box sits on a cyan band and a yellow band with white between them:
+
+- Cyan and yellow are solid bands, not thin lines. Each is about a tenth of the
+  emblem; purple is about six tenths and white about two tenths.
+- White keeps the three colors apart. The white ring separates the purple disc from
+  the band, and a thin white gap separates cyan from yellow where the two halves meet,
+  at the top and at the bottom. No two of purple, cyan and yellow touch.
+
+Three files are bundled with this skill. Copy them into the project; do not redraw them.
 
 | File | What it is | Use it for |
 |---|---|---|
 | `${CLAUDE_SKILL_DIR}/assets/jieeo-logo.svg` | The emblem alone, a round disc | App icon, favicon, avatar, any small or square space |
 | `${CLAUDE_SKILL_DIR}/assets/jieeo-wordmark.svg` | The emblem followed by the name "jieeo" in purple letters | Page headers, slide title pages, anywhere the name must be read |
+| `${CLAUDE_SKILL_DIR}/assets/jieeo-logo.png` | The same emblem as a picture, 1024 by 1024 pixels, see-through outside the disc | Places that do not take an SVG file, such as a profile picture on a social site |
 
 - The wordmark's letters are purple, so it goes on white or on the tinted panel
   background `#F6F2FB`. On a purple or dark surface use the emblem alone.
 - Leave clear space around the logo of at least a quarter of the emblem's width.
 - Do not recolor, stretch, rotate or mirror it, do not fill in the hand, and do not
-  swap or recolor the two halves of the ring.
+  swap or recolor the two halves of the band around the ring.
+- The white ring and the white gaps are painted white, not left see-through, so the
+  emblem looks the same on a purple or dark surface as it does on white.
 - The letters of the wordmark are drawn shapes, not a typeface, so the file needs no
   font installed. They do not define a typeface for body text.
+- Use an SVG file wherever it is accepted: it stays sharp at any size. The PNG is made
+  from `jieeo-logo.svg`, so when the SVG changes, make the PNG again from it:
+  ```bash
+  python3 -c "import cairosvg; cairosvg.svg2png(url='jieeo-logo.svg', write_to='jieeo-logo.png', output_width=1024, output_height=1024)"
+  ```
 - For a product under the jieeo name that has its own icon, such as termos, keep that
   product's icon and use this logo for jieeo itself.
 
