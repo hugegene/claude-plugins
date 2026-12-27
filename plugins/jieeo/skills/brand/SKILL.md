@@ -80,10 +80,22 @@ The name "jieeo" comes from the Hokkien word "jio", which means asking people to
 along. The logo draws the gesture that goes with it: a closed fist with the index
 finger raised and curled, pointing at someone and beckoning them over. It is a round
 emblem, like a seal: a purple disc with a thin ring, and in its centre the hand drawn
-in white lines of one even thickness. The wrist rises from the ring, the thumb folds
-across three knuckles, and the index finger stands up and curls over. The ring is
-cyan on its left half and yellow on its right half: two sides meeting to make one
-circle, the one who asks and the one who joins.
+in white lines of one even thickness. It is a closed fist with the index finger up,
+and each part of it is a letter of the name, turned:
+
+- **j**, upside down, is the index finger: the stem stands up and the hook curls over
+  at the top.
+- **e**, turned a quarter turn onto its side, is the first knuckle, and a second **e**
+  the same way is the second knuckle. The bar of each e is the crease of the finger.
+- **o** is the third knuckle.
+- **i**, lying on its side and drawn without its dot, is the thumb folded across the
+  fist.
+
+The line down the right side and the two lines at the bottom are the edge of the fist
+and the wrist, rising from the ring.
+
+The ring is cyan on its left half and yellow on its right half: two sides meeting to
+make one circle, the one who asks and the one who joins.
 
 Two files are bundled with this skill. Copy them into the project; do not redraw them.
 
